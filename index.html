@@ -1,0 +1,803 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>VEIL — Creator subscriptions, per-post paywalls &amp; granular geo-blocking</title>
+  <meta name="description" content="VEIL is a creator subscription platform with an Instagram-style feed, Free / Subscribers-only / PPV paywalls, tips, city-level geo-blocking for creators, a Creator Studio and an operator admin panel. Try the interactive browser demo." />
+  <meta name="theme-color" content="#0b0710" />
+  <meta property="og:title" content="VEIL — Post it. Lock it. Get paid." />
+  <meta property="og:description" content="Creator subscriptions with a paywall on every post, granular geo-blocking by country, state or city, tips and a full operator admin panel. Explore the interactive demo." />
+  <meta property="og:url" content="https://livnlgnd.github.io/veil-site/" />
+  <meta property="og:image" content="https://livnlgnd.github.io/veil-site/assets/og.jpg" />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="VEIL — Post it. Lock it. Get paid." />
+  <meta name="twitter:description" content="A creator subscription platform with per-post paywalls, PPV, tips, granular geo-blocking and an operator admin panel." />
+  <meta name="twitter:image" content="https://livnlgnd.github.io/veil-site/assets/og.jpg" />
+  <link rel="canonical" href="https://livnlgnd.github.io/veil-site/" />
+  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500;1,9..144,600&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <!-- ============================== NAV ============================== -->
+  <header class="nav" id="nav">
+    <div class="container nav-inner">
+      <a class="brand" href="#top" aria-label="VEIL home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none"><path d="M6 7.5h5.2L16 21l4.8-13.5H26L18.6 27h-5.2L6 7.5Z" fill="currentColor"/><circle cx="16" cy="9" r="3.1" fill="currentColor" opacity=".55"/></svg>
+        </span>
+        <span class="brand-word">VEIL</span>
+      </a>
+      <nav class="nav-links" id="nav-links" aria-label="Main">
+        <a href="./demo/">Live demo</a>
+        <a href="#features">Features</a>
+        <a href="#geoblocking">Geo-blocking</a>
+        <a href="#tour">Product tour</a>
+        <a href="#stack">Stack</a>
+        <a href="#quickstart">Quick start</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="btn btn-primary btn-sm" href="./demo/">Open live demo <span aria-hidden="true">→</span></a>
+        <button class="menu-btn" id="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ============================== HERO ============================== -->
+    <section class="hero" id="top">
+      <div class="hero-grid-bg" aria-hidden="true"></div>
+      <div class="hero-glow glow-a" aria-hidden="true"></div>
+      <div class="hero-glow glow-b" aria-hidden="true"></div>
+
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="dot"></span> Creator subscriptions · PPV · geo-blocking</div>
+          <h1>Post it.<br />Lock it. <span class="serif">Get paid.</span></h1>
+          <p class="lede">VEIL is a creator subscription platform with an Instagram-style feed, a paywall on every post, tips, and the kind of granular geo-blocking that keeps you compliant in every city you serve. Operators get one panel to run all of it.</p>
+
+          <div class="hero-badges">
+            <span><b>Free</b> · <b>Subscribers</b> · <b>PPV</b> on every post</span>
+            <span>Block by <b>country, state or city</b></span>
+            <span><b>Mock gateway</b> built in</span>
+          </div>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary btn-lg" href="./demo/">Try the interactive demo <span aria-hidden="true">→</span></a>
+            <a class="btn btn-secondary btn-lg" href="#features">Explore the platform</a>
+          </div>
+
+          <div class="hero-meta">
+            <div><strong>3</strong><span>ways to monetize</span></div>
+            <div><strong>3</strong><span>geo-block levels</span></div>
+            <div><strong>15</strong><span>countries in demo</span></div>
+            <div><strong>1</strong><span>operator panel</span></div>
+          </div>
+        </div>
+
+        <!-- Hero phone mock (pure HTML/CSS, real demo assets) -->
+        <div class="hero-visual" aria-label="Preview of a VEIL subscriber feed with a locked post">
+          <div class="float-card fc-ppv">
+            <span class="fc-ico gold" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2.6"/><path d="M8 11V7.5a4 4 0 0 1 7.4-2.1"/></svg></span>
+            <div><small>PPV unlocked</small><b>+$22.00</b><em>After Hours · @riotanaka</em></div>
+          </div>
+          <div class="float-card fc-geo">
+            <span class="fc-ico amber" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m5.6 5.6 12.8 12.8"/></svg></span>
+            <div><small>Geo-blocked</small><b>New York City</b><em>@mayachen · hidden</em></div>
+          </div>
+          <div class="float-card fc-tip">
+            <span class="fc-ico rose" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.5-1.5 3-3.4 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.1 1.5 4 3 5.5l7 7Z"/></svg></span>
+            <div><small>Tip received</small><b>+$25.00</b><em>“Sunday reset goals”</em></div>
+          </div>
+
+          <div class="phone">
+            <div class="phone-screen">
+              <div class="p-status"><span>9:41</span><span class="p-notch"></span><span>5G ▮▮▮</span></div>
+              <div class="p-top"><span class="p-logo">VEIL</span><span class="p-live"><i></i> demo feed</span><span class="p-dots">•••</span></div>
+              <div class="p-tabs"><span>Following</span><span class="on">Explore</span><span>Unlocked</span></div>
+              <div class="p-post">
+                <div class="p-head">
+                  <img class="p-av" src="./assets/feed/avatar-maya.jpg" alt="" />
+                  <div class="p-who"><b>Maya Chen <svg class="pv" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 1.8 14.5 4l3.2-.2 1 3 2.8 1.6-.6 3.1 1.6 2.7-1.6 2.7.6 3.1-2.8 1.6-1 3-3.2-.2L12 22.2 9.5 20l-3.2.2-1-3-2.8-1.6.6-3.1L1.5 12l1.6-2.7-.6-3.1 2.8-1.6 1-3L9.5 4Z"/><path d="m8.3 12.2 2.5 2.5 4.9-5.1" fill="none" stroke="#0b0710" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></b><small>@mayachen · 1d</small></div>
+                  <span class="p-follow">Following</span>
+                </div>
+                <div class="p-media">
+                  <img src="./assets/feed/meditate.jpg" alt="Blurred preview of a subscribers-only sunset yoga video" />
+                  <span class="p-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2.6"/><path d="M8 11V7.5a4 4 0 0 1 8 0V11"/></svg> Subscribers only</span>
+                  <span class="p-meta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4.6v14.8L19.5 12Z" fill="currentColor" stroke="none"/></svg> 18:42</span>
+                  <div class="p-veil">
+                    <span class="p-lock" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2.6"/><path d="M8 11V7.5a4 4 0 0 1 8 0V11"/></svg></span>
+                    <span class="p-kicker">Subscribers only</span>
+                    <b class="p-title">This post is for subscribers.</b>
+                    <span class="p-copy">Join @mayachen for $12.99/mo to unlock this and every subscriber drop.</span>
+                    <span class="p-btn">Subscribe to unlock</span>
+                    <span class="p-fine">Mock checkout · instant reveal</span>
+                  </div>
+                </div>
+                <div class="p-actions">
+                  <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.5-1.5 3-3.4 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.1 1.5 4 3 5.5l7 7Z"/></svg> 610</span>
+                  <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 8.9 8.9 0 0 1-3.8-.9L3 21l1.9-5a8.3 8.3 0 0 1-1-4 8.4 8.4 0 0 1 9-8.4 8.4 8.4 0 0 1 8.1 7.9Z"/></svg> 2</span>
+                  <span class="p-tip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M14.6 9.3A2.8 2.8 0 0 0 12 8c-1.5 0-2.7.8-2.7 2s1.1 1.7 2.7 2 2.7.8 2.7 2-1.2 2-2.7 2a2.8 2.8 0 0 1-2.6-1.3M12 6.4V8M12 16v1.6"/></svg> Tip</span>
+                  <span class="p-share"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4Z"/></svg></span>
+                </div>
+                <p class="p-caption"><b>@mayachen</b> NEW: Sunset Slow Flow — a 20-minute guided stretch filmed on the lake. <span>#yoga</span> <span>#eveningroutine</span></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== TICKER ============================== -->
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker-track">
+        <div class="ticker-group">
+          <span>Free posts</span><i>◆</i><span>Subscribers only</span><i>◆</i><span>PPV $5–$100</span><i>◆</i><span>Tips with a note</span><i>◆</i><span>Threaded comments</span><i>◆</i><span>Geo-block: country → state → city</span><i>◆</i><span>Dev location spoofer</span><i>◆</i><span>Mock payment gateway</span><i>◆</i><span>Stripe Connect / CCBill adapters</span><i>◆</i><span>ACH · Wire · Paxum payouts</span><i>◆</i><span>Commission, your call</span><i>◆</i><span>S3 + local media</span><i>◆</i>
+        </div>
+        <div class="ticker-group">
+          <span>Free posts</span><i>◆</i><span>Subscribers only</span><i>◆</i><span>PPV $5–$100</span><i>◆</i><span>Tips with a note</span><i>◆</i><span>Threaded comments</span><i>◆</i><span>Geo-block: country → state → city</span><i>◆</i><span>Dev location spoofer</span><i>◆</i><span>Mock payment gateway</span><i>◆</i><span>Stripe Connect / CCBill adapters</span><i>◆</i><span>ACH · Wire · Paxum payouts</span><i>◆</i><span>Commission, your call</span><i>◆</i><span>S3 + local media</span><i>◆</i>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============================== DEMO BAND ============================== -->
+    <section class="section demo-band" id="demo">
+      <div class="container">
+        <div class="section-head center reveal">
+          <span class="kicker">Interactive demo · no install</span>
+          <h2>Be the subscriber. Then the creator. <span class="serif">Then run the place.</span></h2>
+          <p>Three roles, one browser tab. Unlock a post, publish a paywalled one, block a city, approve a payout — then reset and try another path. No sign-up, no server, no real money.</p>
+        </div>
+
+        <div class="persona-grid">
+          <article class="persona reveal" data-tone="rose">
+            <div class="persona-top">
+              <span class="persona-av" style="background:linear-gradient(135deg,#3ed6a4,#1c9e86)">AC</span>
+              <span class="pill pill-green">Subscriber</span>
+            </div>
+            <h3>Ava Chen <small>@avachen · ava@platform.local</small></h3>
+            <p>Starts subscribed to Lena and following Maya &amp; Lena. A normal member with a normal feed.</p>
+            <ul>
+              <li>Hit a paywall and pay with the mock card</li>
+              <li>Unlock a PPV post and watch it reveal</li>
+              <li>Tip $5–$50 with a note, like, comment, reply</li>
+            </ul>
+          </article>
+          <article class="persona reveal" data-tone="gold">
+            <div class="persona-top">
+              <span class="persona-av" style="background:linear-gradient(135deg,#ff5c88,#c72d6b)">MC</span>
+              <span class="pill pill-amber">Creator</span>
+            </div>
+            <h3>Maya Chen <small>@mayachen · maya@platform.local</small></h3>
+            <p>Wellness creator at $12.99/mo. Her seeded geo-block list already covers Florida and New York City.</p>
+            <ul>
+              <li>Publish a Free, Subscriber or PPV post</li>
+              <li>Edit her geo-blocks by country, state or city</li>
+              <li>Read earnings, subscribers, top tippers; request a payout</li>
+            </ul>
+          </article>
+          <article class="persona reveal" data-tone="violet">
+            <div class="persona-top">
+              <span class="persona-av" style="background:linear-gradient(135deg,#9a7bff,#5b3fd6)">VO</span>
+              <span class="pill pill-violet">Admin</span>
+            </div>
+            <h3>Veil Ops <small>admin@platform.local · password Admin123!</small></h3>
+            <p>The operator. Sees the whole ledger and every queue. The default commission is 20% and can be changed live.</p>
+            <ul>
+              <li>Approve or reject creator KYC applications</li>
+              <li>Moderate reports, remove content, issue strikes</li>
+              <li>Approve payouts, set commission, block whole regions</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="demo-cta reveal">
+          <a class="btn btn-primary btn-lg" href="./demo/">Launch the interactive demo <span aria-hidden="true">→</span></a>
+          <span class="demo-cta-note">Runs on desktop &amp; mobile · resets on reload · <a href="#faq">what’s simulated?</a></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== FEATURES ============================== -->
+    <section class="section" id="features">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="kicker">What’s inside</span>
+          <h2>Built for the business <span class="serif">behind the blur.</span></h2>
+          <p>Every feature below is playable in the demo above. This is the product spec, not a mood board.</p>
+        </div>
+
+        <div class="feature-grid">
+          <article class="feature reveal">
+            <span class="f-ico tone-rose">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2.5 9 5-9 5-9-5Z"/><path d="m3 12.5 9 5 9-5M3 17l9 5 9-5"/></svg>
+            </span>
+            <h3>Instagram-style visual feed</h3>
+            <p>A mobile-first single column with stories and pinned highlights, Following / Explore / Unlocked tabs, photo carousels, tappable video posters, animated likes and threaded comments.</p>
+          </article>
+          <article class="feature reveal">
+            <span class="f-ico tone-gold">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2.6"/><path d="M8 11V7.5a4 4 0 0 1 8 0V11"/><path d="M12 15v2.5"/></svg>
+            </span>
+            <h3>Three ways to monetize a post</h3>
+            <p><b>Free</b>, <b>Subscribers only</b> or <b>Pay-per-view</b> from $5 to $100. Locked posts show a heavy blur, a media-count or video-duration badge, a lock and one big button that unlocks on payment.</p>
+          </article>
+          <article class="feature reveal">
+            <span class="f-ico tone-violet">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18 14 14 0 0 1 0-18Z"/></svg>
+            </span>
+            <h3>Granular creator geo-blocking</h3>
+            <p>Each creator blocks whole countries, states or provinces, or specific cities and metro areas. Matching uses edge geo headers with an IP-lookup fallback. Blocked creators disappear from Explore for affected visitors.</p>
+          </article>
+          <article class="feature reveal">
+            <span class="f-ico tone-rose">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M14.6 9.3A2.8 2.8 0 0 0 12 8c-1.5 0-2.7.8-2.7 2s1.1 1.7 2.7 2 2.7.8 2.7 2-1.2 2-2.7 2a2.8 2.8 0 0 1-2.6-1.3M12 6.4V8M12 16v1.6"/></svg>
+            </span>
+            <h3>Tips, comments &amp; community</h3>
+            <p>Preset tips of $5, $10, $25 or $50, or any custom amount, each with an optional note that’s highlighted in the post’s comments. Creators can pin and delete comments on their own posts.</p>
+          </article>
+          <article class="feature reveal">
+            <span class="f-ico tone-gold">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M8 17v-5M13 17V8M18 17v-9"/></svg>
+            </span>
+            <h3>Creator wallet, analytics &amp; payouts</h3>
+            <p>Earnings split by subscriptions, PPV unlocks and tips, minus commission. Subscriber list, top tippers and post performance. Request a payout by ACH, wire or Paxum and track it from Pending to Paid.</p>
+          </article>
+          <article class="feature reveal">
+            <span class="f-ico tone-violet">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg>
+            </span>
+            <h3>Operator admin panel</h3>
+            <p>GMV, net platform revenue, active creators and subscribers. KYC approvals, feature and suspend, a moderation queue with strikes, commission settings, payout approval, a transaction ledger and global geo-compliance overrides.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== PAYWALL DEEP DIVE ============================== -->
+    <section class="section deep" id="paywalls">
+      <div class="container split">
+        <div class="split-copy reveal">
+          <span class="kicker">One post, three business models</span>
+          <h2>The blur is <span class="serif">doing the selling.</span></h2>
+          <p>Every post carries its own monetization. Subscribers-only unlocks the creator’s whole gated feed with one monthly payment. PPV unlocks a single post for one price — available to anyone, subscribers included. The paywall does the persuading: a heavily blurred preview, what’s inside, and one obvious action.</p>
+
+          <div class="mode-list">
+            <div class="mode-row">
+              <span class="mode-tag free">Free</span>
+              <div><b>Open to every allowed visitor</b><small>Works as the top of the funnel and the pinned welcome post.</small></div>
+            </div>
+            <div class="mode-row">
+              <span class="mode-tag sub">Subscribers</span>
+              <div><b>Locked behind the monthly plan</b><small>One checkout unlocks this post and every other subscriber-only post.</small></div>
+            </div>
+            <div class="mode-row">
+              <span class="mode-tag ppv">PPV</span>
+              <div><b>One-time unlock, $5–$100</b><small>No subscription required. Yours to keep; shown as an add-on for subscribers too.</small></div>
+            </div>
+          </div>
+
+          <ul class="checklist">
+            <li>Composer with multi-photo &amp; video picker, caption hashtags and @mentions</li>
+            <li>“Subscribe to unlock” or “Unlock post for $X” — one tap into the mock checkout</li>
+            <li>Instant reveal after payment, with a receipt and reference ID</li>
+            <li>Tips and comments live on every post, locked or not</li>
+          </ul>
+          <a class="btn btn-secondary" href="./demo/">See a paywall in the demo <span aria-hidden="true">→</span></a>
+        </div>
+
+        <div class="split-visual reveal">
+          <div class="visual-wrap">
+            <div class="browser tilt-left">
+              <div class="browser-bar"><span class="bd"></span><span class="bd"></span><span class="bd"></span><span class="url">veil.demo/feed · @mayachen · subscribers only</span></div>
+              <button class="shot-btn plain" data-full="./shots/02-paywall.jpg" data-caption="Subscribers-only paywall on Maya Chen’s feed post" aria-label="Open paywall screenshot"><img src="./shots/02-paywall.jpg" alt="VEIL feed showing a heavily blurred subscribers-only post with a Subscribe to unlock button" width="1600" height="900" loading="lazy" /></button>
+            </div>
+            <div class="float-panel mode-float" aria-hidden="true">
+              <div class="fp-title">Monetization on this post</div>
+              <div class="fp-opt"><span class="dot"></span>Free <em>everyone allowed</em></div>
+              <div class="fp-opt on"><span class="dot"></span>Subscribers only <em>$12.99/mo</em></div>
+              <div class="fp-opt"><span class="dot"></span>Pay-per-view <em>$5–$100 once</em></div>
+              <div class="fp-foot"><span>$</span> Unlock → instant reveal</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== GEO DEEP DIVE ============================== -->
+    <section class="section deep geo-section" id="geoblocking">
+      <div class="container split">
+        <div class="split-visual reveal">
+          <div class="visual-wrap">
+            <div class="browser tilt-right">
+              <div class="browser-bar"><span class="bd"></span><span class="bd"></span><span class="bd"></span><span class="url">veil.demo/@mayachen · visitor in New York City</span></div>
+              <button class="shot-btn plain" data-full="./shots/11-geo-block.jpg" data-caption="Geo-block screen shown to a visitor in New York City trying to open @mayachen" aria-label="Open geo-block screenshot"><img src="./shots/11-geo-block.jpg" alt="VEIL geo-block screen: Content unavailable in your region" width="1600" height="900" loading="lazy" /></button>
+            </div>
+            <div class="float-panel code-float" aria-hidden="true">
+              <div class="cf-head"><i></i><i></i><i></i><span>edge middleware · location</span></div>
+              <pre><code><span class="c">// headers first, IP lookup as fallback</span>
+<span class="p">x-vercel-ip-country:</span> US
+<span class="p">x-vercel-ip-country-region:</span> NY
+<span class="p">x-vercel-ip-city:</span> New%20York%20City
+<span class="p">cf-ipcountry:</span> US  <span class="p">cf-region:</span> New York
+<span class="r">→ 451 GEO_BLOCKED · CREATOR_CITY</span></code></pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="split-copy reveal">
+          <span class="kicker">Geo-blocking, done properly</span>
+          <h2>Block a country. A state. <span class="serif">Or just one city.</span></h2>
+          <p>Most platforms stop at country level. VEIL lets every creator shape their own map, and lets operators override it platform-wide. Rules match at request time — before a single signed media URL is handed out.</p>
+
+          <ul class="checklist">
+            <li><b>Countries, states/provinces and cities</b> — autocomplete across 60+ metros, plus whole-country and state rules</li>
+            <li><b>Header detection first</b> — <code>x-vercel-ip-*</code> and Cloudflare <code>CF-*</code> headers, with an IP-geolocation lookup fallback</li>
+            <li><b>Clean block screen</b> — profiles and direct post links return “Content unavailable in your region” with a 451 code</li>
+            <li><b>Feed filtering</b> — geo-blocked creators are removed from Explore and Following for affected visitors</li>
+            <li><b>Precedence</b> — city → state → country, and operator overrides always outrank creator rules</li>
+            <li><b>Dev location spoofer</b> in the demo bar — test New York, Miami, Toronto, Berlin, London and more without a VPN</li>
+          </ul>
+
+          <div class="geo-presets" aria-label="Demo location presets">
+            <div><span class="gp-dot block"></span><b>New York</b><em>Maya blocked · city rule</em></div>
+            <div><span class="gp-dot block"></span><b>Miami</b><em>Maya blocked · Florida state rule</em></div>
+            <div><span class="gp-dot block"></span><b>Los Angeles</b><em>Rio blocked · California state rule</em></div>
+            <div><span class="gp-dot block"></span><b>Toronto</b><em>Lena blocked · city rule</em></div>
+            <div><span class="gp-dot block"></span><b>Berlin</b><em>Rio blocked · city rule</em></div>
+            <div><span class="gp-dot ok"></span><b>London</b><em>Everyone visible</em></div>
+          </div>
+          <a class="btn btn-primary" href="./demo/">Try the location spoofer <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== ADMIN DEEP DIVE ============================== -->
+    <section class="section deep" id="admin">
+      <div class="container split">
+        <div class="split-copy reveal">
+          <span class="kicker">Operator admin panel</span>
+          <h2>Run the platform <span class="serif">like a business.</span></h2>
+          <p>Creators get the Studio. You get the console. The admin role sees the whole ledger and every queue in one place — protected by role-based access, never shown to subscribers or creators.</p>
+
+          <ul class="checklist">
+            <li><b>Platform overview</b> — GMV, net fee revenue, active creators and subscribers, pending payouts</li>
+            <li><b>Creator verification</b> — approve or reject KYC applications, feature creators, suspend or reinstate accounts</li>
+            <li><b>Moderation queue</b> — review reported posts and comments, remove violating media, issue strikes, keep an audit trail</li>
+            <li><b>Financials</b> — set the global commission and watch creator nets recalculate, audit the full transaction log</li>
+            <li><b>Payout approvals</b> — Pending → Approved → Paid, with rejection returning funds to the creator’s balance</li>
+            <li><b>Global geo-compliance</b> — platform-wide country, state and city overrides on top of every creator</li>
+          </ul>
+          <a class="btn btn-secondary" href="./demo/">Open the operator console in the demo <span aria-hidden="true">→</span></a>
+        </div>
+
+        <div class="split-visual reveal">
+          <div class="visual-wrap">
+            <div class="browser tilt-left">
+              <div class="browser-bar"><span class="bd"></span><span class="bd"></span><span class="bd"></span><span class="url">veil.demo/admin · operator overview</span></div>
+              <button class="shot-btn plain" data-full="./shots/09-admin.jpg" data-caption="Operator admin overview: GMV, fee revenue, creator revenue split and action queues" aria-label="Open admin screenshot"><img src="./shots/09-admin.jpg" alt="VEIL operator admin overview with GMV, platform revenue, active creators and queues" width="1600" height="900" loading="lazy" /></button>
+            </div>
+            <div class="float-panel stats-float" aria-hidden="true">
+              <div class="sf-row"><span>GMV · 30d</span><b>$721.76</b></div>
+              <div class="sf-row"><span>Platform fee · 20%</span><b class="rose">$144.35</b></div>
+              <div class="sf-row"><span>Pending payouts</span><b>$160.00</b></div>
+              <div class="sf-bar"><span style="width:20%"></span></div>
+              <small>Creator share <b>80%</b> · operators keep the rest</small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== PRODUCT TOUR / GALLERY ============================== -->
+    <section class="section tour" id="tour">
+      <div class="container">
+        <div class="section-head center reveal">
+          <span class="kicker">Product tour</span>
+          <h2>Twelve screens. <span class="serif">All from the demo.</span></h2>
+          <p>Every image below was captured from the interactive demo in this repository — real running UI, not static mockups. Click any screen to enlarge it.</p>
+        </div>
+
+        <div class="gallery" id="gallery">
+          <figure class="shot-card reveal">
+            <button class="shot-btn" data-full="./shots/01-feed.jpg" data-caption="Visual feed with stories, pinned highlights and Following / Explore / Unlocked tabs"><img src="./shots/01-feed.jpg" alt="VEIL feed with stories bar and a free post from Maya Chen" width="1600" height="900" loading="lazy" /><span class="shot-zoom" aria-hidden="true">+</span></button>
+            <figcaption><b>01</b> Visual feed, stories &amp; highlights</figcaption>
+          </figure>
+          <figure class="shot-card reveal">
+            <button class="shot-btn" data-full="./shots/02-paywall.jpg" data-caption="Subscribers-only paywall: blurred preview, media count and one unlock button"><img src="./shots/02-paywall.jpg" alt="Blurred subscribers-only post with a Subscribe to unlock button" width="1600" height="900" loading="lazy" /><span class="shot-zoom" aria-hidden="true">+</span></button>
+            <figcaption><b>02</b> Subscribers-only paywall</figcaption>
+          </figure>
+          <figure class="shot-card reveal">
+            <button class="shot-btn" data-full="./shots/03-checkout.jpg" data-caption="Mock checkout sheet — the same adapter surface Stripe Connect and CCBill plug into"><img src="./shots/03-checkout.jpg" alt="Mock checkout modal for a monthly subscription" width="1600" height="900" loading="lazy" /><span class="shot-zoom" aria-hidden="true">+</span></button>
+            <figcaption><b>03</b> Mock checkout sheet</figcaption>
+          </figure>
+          <figure class="shot-card reveal">
+            <button class="shot-btn" data-full="./shots/04-receipt.jpg" data-caption="Instant unlock receipt with payment status and reference ID"><img src="./shots/04-receipt.jpg" alt="Payment complete receipt inside the VEIL demo" width="1600" height="900" loading="lazy" /><span class="shot-zoom" aria-hidden="true">+</span></button>
+            <figcaption><b>04</b> Instant unlock receipt</figcaption>
+          </figure>
+          <figure class="shot-card reveal">
+            <button class="shot-btn" data-full="./shots/05-unlocked.jpg" data-caption="The same post after subscribing — carousel is live and the badge shows subscriber access"><img src="./shots/05-unlocked.jpg" alt="Unlocked subscriber post showing a latte photo and carousel controls" width="1600" height="900" loading="lazy" /><span class="shot-zoom" aria-hidden="true">+</span></button>
+            <figcaption><b>05</b> Unlocked after payment</figcaption>
+          </figure>
+          <figure class="shot-card reveal">
+            <button class="shot-btn" data-full="./shots/06-studio.jpg" data-caption="Creator Studio: gross, fee, net and available balance, earnings breakdown and subscriber list"><img src="./shots/06-studio.jpg" alt="Creator Studio dashboard with earnings breakdown and subscribers" width="1600" height="900" loading="lazy" /><span class="shot-zoom" aria-hidden="true">+</span></button>
+            <figcaption><b>06</b> Creator Studio &amp; wallet</figcaption>
+          </figure>
+          <figure class="shot-card reveal">
+            <button class="shot-btn" data-full="./shots/07-geo-manager.jpg" data-caption="Creator geo-block editor: country, state and city rules with a live match for the spoofed visitor"><img src="./shots/07-geo-manager.jpg" alt="Geo-block manager in Creator Studio with chips for countries, states and cities" width="1600" height="900" loading="lazy" /><span class="shot-zoom" aria-hidden="true">+</span></button>
+            <figcaption><b>07</b> Geo-block manager</figcaption>
+          </figure>
+          <figure class="shot-card reveal">
+            <button class="shot-btn" data-full="./shots/08-composer.jpg" data-caption="Post composer: multi-media picker, caption editor, and Free / Subscribers / PPV monetization"><img src="./shots/08-composer.jpg" alt="VEIL post composer with media picker, caption and PPV price field" width="1600" height="900" loading="lazy" /><span class="shot-zoom" aria-hidden="true">+</span></button>
+            <figcaption><b>08</b> Composer with PPV pricing</figcaption>
+          </figure>
+          <figure class="shot-card reveal">
+            <button class="shot-btn" data-full="./shots/09-admin.jpg" data-caption="Operator overview: GMV, net platform revenue, revenue by creator and action queues"><img src="./shots/09-admin.jpg" alt="Operator admin overview with GMV and revenue by creator" width="1600" height="900" loading="lazy" /><span class="shot-zoom" aria-hidden="true">+</span></button>
+            <figcaption><b>09</b> Operator overview</figcaption>
+          </figure>
+          <figure class="shot-card reveal">
+            <button class="shot-btn" data-full="./shots/10-moderation.jpg" data-caption="Moderation queue: reported posts and comments with remove-and-strike or dismiss"><img src="./shots/10-moderation.jpg" alt="Admin moderation queue with reports and strike log" width="1600" height="900" loading="lazy" /><span class="shot-zoom" aria-hidden="true">+</span></button>
+            <figcaption><b>10</b> Moderation queue</figcaption>
+          </figure>
+          <figure class="shot-card reveal">
+            <button class="shot-btn" data-full="./shots/11-geo-block.jpg" data-caption="What a visitor in New York City sees when they open @mayachen"><img src="./shots/11-geo-block.jpg" alt="Geo-block screen saying Content unavailable in your region" width="1600" height="900" loading="lazy" /><span class="shot-zoom" aria-hidden="true">+</span></button>
+            <figcaption><b>11</b> “Content unavailable in your region”</figcaption>
+          </figure>
+          <figure class="shot-card reveal">
+            <button class="shot-btn" data-full="./shots/12-tip.jpg" data-caption="Tip modal: preset or custom amount with an optional note that highlights in comments"><img src="./shots/12-tip.jpg" alt="Send a tip modal with $5, $10, $25, $50 presets and a note field" width="1600" height="900" loading="lazy" /><span class="shot-zoom" aria-hidden="true">+</span></button>
+            <figcaption><b>12</b> Tip with a note</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== STACK & CODE ============================== -->
+    <section class="section stack-section" id="stack">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="kicker">Under the hood</span>
+          <h2>A stack you can hand <span class="serif">to a developer.</span></h2>
+          <p>The brief is production-shaped: typed end to end, PostgreSQL with Prisma, Docker Compose for local setup, and storage and payments behind clean adapter interfaces.</p>
+        </div>
+
+        <div class="stack-grid">
+          <div class="stack-copy reveal">
+            <div class="tech-pills">
+              <span>Next.js · App Router</span><span>React</span><span>TypeScript</span><span>Tailwind CSS</span><span>Lucide Icons</span><span>Prisma ORM</span><span>PostgreSQL</span><span>Docker Compose</span><span>S3 / MinIO</span><span>Local filesystem fallback</span><span>Stripe Connect</span><span>CCBill</span><span>Mock gateway</span>
+            </div>
+
+            <div class="file-tree">
+<pre><code>veil/
+├─ apps/web/                 Next.js App Router
+│  ├─ app/(feed)/            Instagram-style feed + profiles
+│  ├─ app/studio/            Creator dashboard, geo-blocks, payouts
+│  ├─ app/admin/             Operator panel (ADMIN only)
+│  └─ app/api/               Route handlers + payment webhooks
+├─ packages/db/              Prisma schema · migrations · seed
+├─ packages/payments/        PaymentGateway adapter: mock · stripe · ccbill
+├─ packages/storage/         S3 adapter + local filesystem fallback
+├─ packages/geo/             Header detection · IP fallback · rule engine
+├─ docker-compose.yml        PostgreSQL 16 + web
+└─ .env.example              Every setting documented</code></pre>
+            </div>
+
+            <div class="adapter-notes">
+              <div><span class="an-ico">◈</span><div><b>Payments adapter</b><small>One <code>PaymentGateway</code> interface for subscriptions, PPV unlocks and tips. Mock gateway for local end-to-end tests; Stripe Connect and CCBill webhooks are ready to wire.</small></div></div>
+              <div><span class="an-ico">▤</span><div><b>Storage adapter</b><small>S3-compatible buckets in production, local filesystem in development. Blurred previews are generated for locked images and video posters.</small></div></div>
+              <div><span class="an-ico">◎</span><div><b>Geo middleware</b><small>Reads edge headers, falls back to an IP lookup, and resolves city → state → country rules before content is served.</small></div></div>
+            </div>
+          </div>
+
+          <div class="code-card reveal">
+            <div class="code-head">
+              <span class="dots"><i></i><i></i><i></i></span>
+              <span class="code-title">veil · source preview</span>
+              <span class="pill pill-amber">spec</span>
+            </div>
+            <div class="code-tabs" role="tablist" aria-label="Source preview">
+              <button class="code-tab active" type="button" role="tab" data-code-tab="schema">schema.prisma</button>
+              <button class="code-tab" type="button" role="tab" data-code-tab="payments">payments/adapter.ts</button>
+              <button class="code-tab" type="button" role="tab" data-code-tab="geo">geo/enforce.ts</button>
+              <button class="code-tab" type="button" role="tab" data-code-tab="seed">seed.ts</button>
+            </div>
+
+            <div class="code-panes">
+              <pre class="code-pane active" data-code-pane="schema"><code><span class="c">// packages/db/prisma/schema.prisma</span>
+<span class="k">enum</span> Role       { SUBSCRIBER CREATOR ADMIN }
+<span class="k">enum</span> PostAccess { FREE SUBSCRIBERS PPV }
+<span class="k">enum</span> TxKind     { SUBSCRIPTION PPV TIP }
+
+<span class="k">model</span> CreatorProfile {
+  id                String   <span class="t">@id @default(cuid())</span>
+  handle            String   <span class="t">@unique</span>
+  subscriptionPrice Decimal  <span class="t">@db.Decimal(10, 2)</span>
+  geoBlocks         GeoBlock[]
+  posts             Post[]
+}
+
+<span class="k">model</span> Post {
+  id       String     <span class="t">@id @default(cuid())</span>
+  access   PostAccess
+  ppvPrice Decimal?   <span class="t">@db.Decimal(10, 2)</span>  <span class="c">// $5 – $100 when PPV</span>
+  media    Media[]
+  unlocks  Unlock[]
+  tips     Tip[]
+}
+
+<span class="k">model</span> GeoBlock {
+  scope     GeoScope  <span class="c">// COUNTRY | STATE | CITY</span>
+  country   String
+  region    String?
+  city      String?
+  creatorId String?   <span class="c">// null = platform-wide override</span>
+}
+
+<span class="k">model</span> Transaction {
+  kind       TxKind
+  amount     Decimal  <span class="t">@db.Decimal(10, 2)</span>
+  fee        Decimal  <span class="t">@db.Decimal(10, 2)</span>
+  creatorNet Decimal  <span class="t">@db.Decimal(10, 2)</span>
+}</code></pre>
+
+              <pre class="code-pane" data-code-pane="payments"><code><span class="c">// packages/payments/src/adapter.ts</span>
+<span class="k">export interface</span> PaymentGateway {
+  createSubscription(i: SubscriptionInput): Promise&lt;PaymentIntent&gt;;
+  createPpvUnlock(i: PpvInput): Promise&lt;PaymentIntent&gt;;
+  createTip(i: TipInput): Promise&lt;PaymentIntent&gt;;
+  verifyWebhook(req: Request): Promise&lt;GatewayEvent&gt;;
+}
+
+<span class="c">// one contract, three adapters</span>
+<span class="k">export const</span> gateways = {
+  mock:   <span class="k">new</span> MockGateway(),      <span class="c">// local dev + e2e tests</span>
+  stripe: <span class="k">new</span> StripeConnectGateway(env.STRIPE_SECRET),
+  ccbill: <span class="k">new</span> CCBillGateway(env.CCBILL_ACCOUNT, env.CCBILL_SALT),
+} <span class="k">satisfies</span> Record&lt;GatewayName, PaymentGateway&gt;;
+
+<span class="c">// server route — provider is an env switch, not a rewrite</span>
+<span class="k">const</span> gateway = gateways[env.PAYMENT_DRIVER ?? <span class="s">"mock"</span>];
+<span class="k">const</span> intent  = <span class="k">await</span> gateway.createPpvUnlock({ postId, userId });
+
+<span class="c">// webhook → idempotent ledger entry</span>
+<span class="k">await</span> ledger.record({ kind: <span class="s">"PPV"</span>, amount, feeRate: settings.commission });</code></pre>
+
+              <pre class="code-pane" data-code-pane="geo"><code><span class="c">// packages/geo/src/enforce.ts</span>
+<span class="k">export function</span> detectLocation(req: Request): VisitorLocation {
+  <span class="k">const</span> h = req.headers;
+  <span class="k">return</span> {
+    country: h.get(<span class="s">"x-vercel-ip-country"</span>) ?? h.get(<span class="s">"cf-ipcountry"</span>) ?? ipLookup(req),
+    region:  h.get(<span class="s">"x-vercel-ip-country-region"</span>) ?? h.get(<span class="s">"cf-region"</span>) ?? <span class="s">""</span>,
+    city:    decodeURIComponent(h.get(<span class="s">"x-vercel-ip-city"</span>) ?? <span class="s">""</span>),
+  };
+}
+
+<span class="k">export function</span> geoBlockFor(loc: VisitorLocation, rules: GeoRule[]) {
+  <span class="c">// most specific first — global overrides win ties</span>
+  <span class="k">return</span> rules.find(r =&gt; r.scope === <span class="s">"CITY"</span> &amp;&amp; r.city === loc.city)
+      ?? rules.find(r =&gt; r.scope === <span class="s">"STATE"</span> &amp;&amp; r.region === loc.region)
+      ?? rules.find(r =&gt; r.scope === <span class="s">"COUNTRY"</span> &amp;&amp; r.country === loc.country)
+      ?? <span class="k">null</span>;
+}
+
+<span class="c">// profile, feed and direct post links all share the same guard</span>
+<span class="k">if</span> (geoBlockFor(loc, rules)) <span class="k">return</span> geoBlocked(<span class="s">"GEO_BLOCKED"</span>, <span class="n">451</span>);</code></pre>
+
+              <pre class="code-pane" data-code-pane="seed"><code><span class="c">// packages/db/prisma/seed.ts  ·  npm run seed</span>
+<span class="k">const</span> pass = <span class="k">await</span> hash(<span class="s">"Admin123!"</span>);
+
+<span class="k">await</span> db.user.createMany({ data: [
+  { email: <span class="s">"admin@platform.local"</span>, role: <span class="s">"ADMIN"</span>,      password: pass },
+  { email: <span class="s">"maya@platform.local"</span>,  role: <span class="s">"CREATOR"</span>,    password: pass },
+  { email: <span class="s">"lena@platform.local"</span>,  role: <span class="s">"CREATOR"</span>,    password: pass },
+  { email: <span class="s">"rio@platform.local"</span>,   role: <span class="s">"CREATOR"</span>,    password: pass },
+  { email: <span class="s">"ava@platform.local"</span>,   role: <span class="s">"SUBSCRIBER"</span>, password: pass },
+  { email: <span class="s">"noah@platform.local"</span>,  role: <span class="s">"SUBSCRIBER"</span>, password: pass },
+]});
+
+<span class="c">// seeded geo-blocks</span>
+<span class="k">await</span> db.geoBlock.createMany({ data: [
+  { creatorId: maya.id, scope: <span class="s">"STATE"</span>, country: <span class="s">"US"</span>, region: <span class="s">"Florida"</span> },
+  { creatorId: maya.id, scope: <span class="s">"CITY"</span>,  country: <span class="s">"US"</span>, region: <span class="s">"New York"</span>, city: <span class="s">"New York City"</span> },
+  { creatorId: lena.id, scope: <span class="s">"STATE"</span>, country: <span class="s">"US"</span>, region: <span class="s">"Texas"</span> },
+  { creatorId: rio.id,  scope: <span class="s">"STATE"</span>, country: <span class="s">"US"</span>, region: <span class="s">"California"</span> },
+]});
+
+<span class="c">// 15 posts across Free / Subscribers / PPV, tips, comments, payouts, reports</span></code></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== QUICK START & SEED ============================== -->
+    <section class="section quickstart" id="quickstart">
+      <div class="container">
+        <div class="section-head center reveal">
+          <span class="kicker">Five-minute setup for the full build</span>
+          <h2>Boot it. Seed it. <span class="serif">Break it.</span></h2>
+          <p>The production spec is Docker-first: PostgreSQL, the Next.js app and the Prisma seed come up with three commands. Mock payments are on by default, so the whole flow works before you add a single key.</p>
+        </div>
+
+        <div class="quick-grid">
+          <div class="step reveal">
+            <span class="step-num">01</span>
+            <h3>Boot the stack</h3>
+            <div class="terminal">
+              <button class="copy" type="button" data-copy="cp .env.example .env&#10;docker compose up -d&#10;npm install">Copy</button>
+              <pre><code><span class="prompt">$</span> cp .env.example .env
+<span class="prompt">$</span> docker compose up -d
+<span class="prompt">$</span> npm install</code></pre>
+            </div>
+            <p>PostgreSQL 16 starts healthy, then the app, storage and payment adapters read their settings from <code>.env</code>.</p>
+          </div>
+          <div class="step reveal">
+            <span class="step-num">02</span>
+            <h3>Shape &amp; seed the data</h3>
+            <div class="terminal">
+              <button class="copy" type="button" data-copy="npm run db:deploy&#10;npm run seed">Copy</button>
+              <pre><code><span class="prompt">$</span> npm run db:deploy
+<span class="prompt">$</span> npm run seed
+<span class="out">✓ 6 users · 15 posts · 3 geo-block lists</span>
+<span class="out">✓ subscriptions, PPV unlocks, tips, payouts, reports</span></code></pre>
+            </div>
+            <p>Seeds one admin, three creators and two subscribers, then generates posts across all three monetization modes.</p>
+          </div>
+          <div class="step reveal">
+            <span class="step-num">03</span>
+            <h3>Open the three surfaces</h3>
+            <div class="terminal">
+              <button class="copy" type="button" data-copy="npm run dev&#10;# http://localhost:3000          feed + profiles&#10;# http://localhost:3000/studio   creator studio&#10;# http://localhost:3000/admin    operator panel">Copy</button>
+              <pre><code><span class="prompt">$</span> npm run dev
+<span class="out">feed    → http://localhost:3000</span>
+<span class="out">studio  → http://localhost:3000/studio</span>
+<span class="out">admin   → http://localhost:3000/admin</span></code></pre>
+            </div>
+            <p>Sign in with any seeded account below. Payment driver: <code>mock</code>.</p>
+          </div>
+        </div>
+
+        <div class="seed-card reveal">
+          <div class="seed-head">
+            <div>
+              <span class="kicker">Seed accounts</span>
+              <h3>Everyone starts with the password <code>Admin123!</code></h3>
+            </div>
+            <span class="pill pill-amber">demo data</span>
+          </div>
+          <div class="table-wrap">
+            <table class="seed-table">
+              <thead><tr><th>Role</th><th>Name</th><th>Email</th><th>What they can do in the seed</th></tr></thead>
+              <tbody>
+                <tr><td><span class="pill pill-violet">Admin</span></td><td><b>Veil Ops</b></td><td><code>admin@platform.local</code></td><td>Everything in <code>/admin</code> — verification, moderation, payouts, commission, global geo-blocks</td></tr>
+                <tr><td><span class="pill pill-amber">Creator</span></td><td><b>Maya Chen</b></td><td><code>maya@platform.local</code></td><td>$12.99/mo · Free, Subscriber &amp; PPV posts · blocks Florida + New York City</td></tr>
+                <tr><td><span class="pill pill-amber">Creator</span></td><td><b>Lena Ortiz</b></td><td><code>lena@platform.local</code></td><td>$9.99/mo · food &amp; travel posts · blocks Texas + Toronto</td></tr>
+                <tr><td><span class="pill pill-amber">Creator</span></td><td><b>Rio Tanaka</b></td><td><code>rio@platform.local</code></td><td>$15.99/mo · art &amp; after-hours posts · blocks California + Berlin</td></tr>
+                <tr><td><span class="pill pill-green">Subscriber</span></td><td><b>Ava Chen</b></td><td><code>ava@platform.local</code></td><td>Subscribed to Lena, follows Maya &amp; Lena — the starting point of the interactive demo</td></tr>
+                <tr><td><span class="pill pill-green">Subscriber</span></td><td><b>Noah Reed</b></td><td><code>noah@platform.local</code></td><td>Sample subscriptions, tips and comments across creators</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="seed-note">The interactive demo above mirrors this seed exactly, minus the database: switch roles with <b>Viewing as</b> instead of signing in. In production these are real accounts with hashed passwords and role-scoped sessions.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== FAQ ============================== -->
+    <section class="section faq" id="faq">
+      <div class="container">
+        <div class="section-head center reveal">
+          <span class="kicker">Questions</span>
+          <h2>What people ask <span class="serif">before they click.</span></h2>
+        </div>
+        <div class="faq-list reveal">
+          <details open>
+            <summary>Is this a real, working app or a static mockup?<span class="faq-plus" aria-hidden="true"></span></summary>
+            <p>This repository is the <b>showcase plus a browser-only interactive demo</b>. Everything you can click in the demo — paywalls, mock checkout, tips, comments, the creator Studio, geo-block editing and the operator panel — is real, running front-end code with local state. There is no server behind it and nothing is persisted. The full-stack implementation described on this page (Next.js API routes, Prisma, PostgreSQL, storage and payment adapters) is the production spec and is not distributed in this repo.</p>
+          </details>
+          <details>
+            <summary>Do I need PostgreSQL, Stripe keys or anything else to try the demo?<span class="faq-plus" aria-hidden="true"></span></summary>
+            <p>No. The demo runs entirely in your browser with seeded data. The full setup — <code>docker compose up -d</code>, Prisma deploy and seed — is only needed when running the production build. The payment driver defaults to <code>mock</code>, so purchases work before any provider keys are added.</p>
+          </details>
+          <details>
+            <summary>How does geo-blocking know where a visitor is?<span class="faq-plus" aria-hidden="true"></span></summary>
+            <p>At the edge, the app reads <code>x-vercel-ip-country</code>, <code>x-vercel-ip-country-region</code> and <code>x-vercel-ip-city</code>, or the Cloudflare equivalents (<code>CF-IPCountry</code>, <code>CF-Region</code>, <code>CF-IPCity</code>). If those headers aren’t present, it falls back to an IP-geolocation lookup. Rules resolve from most to least specific — city, then state/province, then country — and platform-wide operator overrides outrank creator rules. In the demo, the dev location bar simply replaces the detected location so you can test every path locally.</p>
+          </details>
+          <details>
+            <summary>Which payment providers and payout rails are supported?<span class="faq-plus" aria-hidden="true"></span></summary>
+            <p>Payments sit behind a single <code>PaymentGateway</code> interface with three implementations: a built-in <b>Mock Gateway</b> for local and end-to-end testing, plus adapters ready to wire for <b>Stripe Connect</b> and <b>CCBill</b> (subscriptions, PPV unlocks and tips, with signed webhooks). Creator payouts support <b>ACH</b>, <b>wire</b> and <b>Paxum e-wallet</b>, tracked through Pending → Approved → Paid in the Studio and admin panel.</p>
+          </details>
+          <details>
+            <summary>Where is media stored, and how are locked previews made?<span class="faq-plus" aria-hidden="true"></span></summary>
+            <p>A storage adapter targets any S3-compatible bucket (AWS S3, Cloudflare R2, MinIO) in production and falls back to the local filesystem in development. For locked media, a blurred preview thumbnail or video poster is generated and served publicly; the original is only released after the access check passes.</p>
+          </details>
+          <details>
+            <summary>Can I license the production codebase or use this as a starting point?<span class="faq-plus" aria-hidden="true"></span></summary>
+            <p>That’s the plan for this listing. The showcase and demo are open on GitHub Pages; the production source is kept private and available for commercial licensing and handoff. Reach out via <a href="https://github.com/Livnlgnd" target="_blank" rel="noopener">GitHub</a> if you want access.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== CTA ============================== -->
+    <section class="section cta-section" id="cta">
+      <div class="container">
+        <div class="cta-panel reveal">
+          <div class="cta-glow g1" aria-hidden="true"></div>
+          <div class="cta-glow g2" aria-hidden="true"></div>
+          <span class="kicker">Ready for the tour?</span>
+          <h2>Post it. Lock it. <span class="serif">Get paid.</span></h2>
+          <p>Open the demo, pick a city in the dev bar, unlock a post and suspend a creator. It takes about four minutes to see the whole platform click together.</p>
+          <div class="cta-actions">
+            <a class="btn btn-primary btn-lg" href="./demo/">Launch the interactive demo <span aria-hidden="true">→</span></a>
+            <a class="btn btn-secondary btn-lg" href="https://github.com/Livnlgnd/veil-site" target="_blank" rel="noopener">View this site on GitHub</a>
+          </div>
+          <div class="cta-meta">
+            <span>No sign-up</span><span>Desktop &amp; mobile</span><span>Resets on reload</span><span>No real payments</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============================== FOOTER ============================== -->
+  <footer class="footer">
+    <div class="container footer-top">
+      <div class="footer-brand">
+        <a class="brand" href="#top" aria-label="VEIL home">
+          <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M6 7.5h5.2L16 21l4.8-13.5H26L18.6 27h-5.2L6 7.5Z" fill="currentColor"/><circle cx="16" cy="9" r="3.1" fill="currentColor" opacity=".55"/></svg></span>
+          <span class="brand-word">VEIL</span>
+        </a>
+        <p>Creator subscriptions with a paywall on every post, granular geo-blocking and an operator console that runs the business behind it.</p>
+        <div class="footer-tags"><span>Next.js</span><span>Prisma</span><span>PostgreSQL</span><span>S3</span><span>Mock → Stripe / CCBill</span></div>
+      </div>
+      <nav class="footer-cols" aria-label="Footer">
+        <div>
+          <b>Product</b>
+          <a href="./demo/">Interactive demo</a>
+          <a href="#features">Features</a>
+          <a href="#paywalls">Paywalls &amp; PPV</a>
+          <a href="#geoblocking">Geo-blocking</a>
+          <a href="#admin">Admin panel</a>
+        </div>
+        <div>
+          <b>Explore</b>
+          <a href="#tour">Product tour</a>
+          <a href="#stack">Stack &amp; architecture</a>
+          <a href="#quickstart">Quick start</a>
+          <a href="#faq">FAQ</a>
+        </div>
+        <div>
+          <b>Project</b>
+          <a href="https://github.com/Livnlgnd/veil-site" target="_blank" rel="noopener">GitHub repository</a>
+          <a href="https://github.com/Livnlgnd" target="_blank" rel="noopener">Licensing enquiries</a>
+          <a href="./sitemap.xml">Sitemap</a>
+        </div>
+      </nav>
+    </div>
+    <div class="container footer-bottom">
+      <span>© <span id="year">2026</span> VEIL. Static showcase and browser-only demo.</span>
+      <span>Creators, members, prices and payments are fictional. Demo photography via Unsplash. Production source is private.</span>
+    </div>
+  </footer>
+
+  <!-- ============================== LIGHTBOX ============================== -->
+  <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Screenshot preview">
+    <button class="lb-close" id="lb-close" aria-label="Close preview">×</button>
+    <button class="lb-nav lb-prev" id="lb-prev" aria-label="Previous screenshot">‹</button>
+    <button class="lb-nav lb-next" id="lb-next" aria-label="Next screenshot">›</button>
+    <figure class="lb-figure">
+      <img id="lb-img" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="Screenshot preview" />
+      <figcaption id="lb-cap"></figcaption>
+    </figure>
+  </div>
+
+  <script src="./main.js" defer></script>
+</body>
+</html>

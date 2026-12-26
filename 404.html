@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Page not found — VEIL</title>
+  <meta name="robots" content="noindex" />
+  <meta name="theme-color" content="#0b0710" />
+  <link rel="icon" href="/veil-site/assets/favicon.svg" type="image/svg+xml" />
+  <style>
+    :root { --bg:#0b0710; --rose:#ff4d7d; --gold:#ffc56b; --violet:#9a7bff; --muted:#a99db9; }
+    * { box-sizing: border-box; }
+    body { margin:0; min-height:100vh; display:grid; place-items:center; padding:28px; color:#f7f2f9;
+      font-family:"Inter","Segoe UI",system-ui,-apple-system,sans-serif;
+      background: radial-gradient(700px 420px at 82% 0%, rgba(255,77,125,.2), transparent 62%), radial-gradient(620px 480px at 8% 100%, rgba(154,123,255,.18), transparent 64%), var(--bg); }
+    .card { width:min(560px,100%); text-align:center; padding:46px 30px 38px; border-radius:26px;
+      background:linear-gradient(180deg,#1b1229,#110b1a); border:1px solid rgba(255,197,107,.2); box-shadow:0 40px 100px rgba(0,0,0,.55); position:relative; overflow:hidden; }
+    .card::before { content:""; position:absolute; left:50%; top:-170px; width:460px; height:320px; transform:translateX(-50%);
+      background:radial-gradient(ellipse, rgba(255,77,125,.26), transparent 65%); pointer-events:none; }
+    .brand { position:relative; display:inline-flex; align-items:center; gap:10px; font-weight:900; letter-spacing:.17em; font-size:20px; }
+    .mark { width:34px; height:34px; border-radius:10px; display:grid; place-items:center; background:linear-gradient(140deg,#ff4d7d,#9a7bff); box-shadow:0 8px 22px rgba(255,77,125,.35); }
+    .mark svg { width:22px; height:22px; }
+    .code { position:relative; font-family:Georgia,"Times New Roman",serif; font-style:italic; font-size:82px; line-height:1; margin:22px 0 4px;
+      background:linear-gradient(100deg,#ffd28e,#ff8aa9 48%,#c7a4ff); -webkit-background-clip:text; background-clip:text; color:transparent; }
+    h1 { position:relative; font-size:clamp(26px,6vw,34px); letter-spacing:-.045em; line-height:1.08; margin:0; font-weight:850; }
+    p { position:relative; font-size:13.5px; line-height:1.75; color:var(--muted); max-width:380px; margin:14px auto 0; }
+    .actions { position:relative; display:flex; justify-content:center; gap:10px; flex-wrap:wrap; margin-top:26px; }
+    a.btn { display:inline-flex; align-items:center; gap:7px; padding:12px 20px; border-radius:99px; font-size:13px; font-weight:750; text-decoration:none; }
+    a.primary { background:linear-gradient(135deg,#ff5c88,#ff3d72); color:#fff; box-shadow:0 14px 34px rgba(255,77,125,.32); }
+    a.ghost { border:1px solid rgba(255,255,255,.16); color:#f4edf8; background:rgba(255,255,255,.04); }
+    a:hover { transform:translateY(-1px); }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <a class="brand" href="/veil-site/" aria-label="VEIL home">
+      <span class="mark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M6 7.5h5.2L16 21l4.8-13.5H26L18.6 27h-5.2L6 7.5Z" fill="#fff"/><circle cx="16" cy="9" r="3.1" fill="#fff" opacity=".55"/></svg></span>
+      VEIL
+    </a>
+    <div class="code">404</div>
+    <h1>This page is behind the veil.</h1>
+    <p>The link may be broken or the page may have moved. The feed is still very much alive — head back home or jump straight into the interactive demo.</p>
+    <div class="actions">
+      <a class="btn primary" href="/veil-site/">Back to the showcase</a>
+      <a class="btn ghost" href="/veil-site/demo/">Open the live demo</a>
+    </div>
+  </main>
+</body>
+</html>
