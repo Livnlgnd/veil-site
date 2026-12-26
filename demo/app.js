@@ -146,12 +146,8 @@
   const handleForName = (name) => HANDLES[name] || String(name).toLowerCase().replace(/[^a-z0-9]/g, '');
   const initials = (name) => String(name || '?').trim().split(/\s+/).map((w) => w[0]).slice(0, 2).join('').toUpperCase();
 
-  const ROLES = {
-    sub: { label: 'Subscriber · Ava', name: 'Ava Chen', handle: 'avachen', email: 'ava@platform.local', roleName: 'Subscriber' },
-    creator: { label: 'Creator · Maya', name: 'Maya Chen', handle: 'mayachen', email: 'maya@platform.local', roleName: 'Creator' },
-    admin: { label: 'Admin · Operator', name: 'Veil Ops', handle: 'veilops', email: 'admin@platform.local', roleName: 'Admin' },
-  };
-
+  // One platform, many creators. The three creator accounts below each get
+  // their own profile, price, posts, subscribers, wallet, geo-block map and payouts.
   const CREATORS = [
     {
       id: 'maya', name: 'Maya Chen', handle: 'mayachen', niche: 'Wellness & slow living',
@@ -172,6 +168,13 @@
       blocks: { countries: [], regions: ['US|California'], cities: ['Berlin|Berlin|DE'] },
     },
   ];
+
+  const CREATOR_EMAILS = { maya: 'maya@platform.local', lena: 'lena@platform.local', rio: 'rio@platform.local' };
+  const ROLES = {
+    sub: { name: 'Ava Chen', handle: 'avachen', email: 'ava@platform.local', roleName: 'Subscriber' },
+    creator: { roleName: 'Creator' }, // name / handle / email come from the active creator account
+    admin: { name: 'Veil Ops', handle: 'veilops', email: 'admin@platform.local', roleName: 'Admin' },
+  };
 
   const APPLICANTS = {
     sofia: { name: 'Sofia Marques', handle: 'sofiamarques', niche: 'Lifestyle & fashion', followers: '412K', location: 'Lisbon, Portugal', docs: 'Passport + selfie match', submitted: '2h ago', hue: 20 },
@@ -376,7 +379,7 @@
     const now = Date.now();
     const posts = seedPosts(now);
     return {
-      role: 'sub', view: 'feed', feedTab: 'explore', profileId: null,
+      role: 'sub', actor: 'maya', view: 'feed', feedTab: 'explore', profileId: null,
       location: { ...DEFAULT_LOCATION },
       subs: { lena: true },          // Ava is subscribed to Lena to start
       unlocks: {},
@@ -413,10 +416,18 @@
   /* ------------------------------------------------------------------------
      Derived selectors
      ------------------------------------------------------------------------ */
-  const persona = () => ROLES[state.role];
   const creatorById = (id) => CREATORS.find((c) => c.id === id);
   const postById = (id) => state.posts.find((p) => p.id === id);
-  const isOwner = (post) => state.role === 'creator' && post.creator === 'maya';
+  // `state.actor` is the creator account currently signed in when role === 'creator'
+  const activeCreator = () => creatorById(state.actor) || CREATORS[0];
+  function persona() {
+    if (state.role === 'creator') {
+      const c = activeCreator();
+      return { name: c.name, handle: c.handle, email: CREATOR_EMAILS[c.id] || c.handle + '@platform.local', roleName: 'Creator' };
+    }
+    return ROLES[state.role];
+  }
+  const isOwner = (post) => state.role === 'creator' && post.creator === state.actor;
 
   function hasAccess(post) {
     if (post.removed) return false;
@@ -549,14 +560,10 @@
   function badgeFor(post) {
     const unlocked = hasAccess(post);
     if (post.type === 'free') return `<span class="media-badge free">${I.eye} Free</span>`;
-    if (post.type === 'sub') {
-      return unlocked
-        ? `<span class="media-badge owner">${I.unlock} Subscriber${isOwner(post) ? ' · owner preview' : ''}</span>`
-        : `<span class="media-badge sub">${I.lock} Subscribers only</span>`;
-    }
-    return unlocked
-      ? `<span class="media-badge owner">${I.unlock} PPV unlocked${isOwner(post) ? ' · owner' : ''}</span>`
-      : `<span class="media-badge ppv">${I.lock} PPV · ${money(post.price)}</span>`;
+    const label = post.type === 'sub' ? 'Subscribers only' : 'PPV · ' + money(post.price);
+    if (isOwner(post)) return `<span class="media-badge owner">${I.eye} ${label} · owner preview</span>`;
+    if (unlocked) return `<span class="media-badge owner">${I.unlock} ${post.type === 'sub' ? 'Subscriber' : 'PPV unlocked'}</span>`;
+    return `<span class="media-badge ${post.type === 'sub' ? 'sub' : 'ppv'}">${I.lock} ${label}</span>`;
   }
 
   function metaBadgeFor(post) {
@@ -733,7 +740,7 @@
         <div class="rail-card">
           <h3 class="rail-title">${I.zap} Demo cheat sheet</h3>
           <div class="rail-persona">
-            ${initialsAv(p.name, 'sm')}
+            ${state.role === 'creator' ? avatarImg(activeCreator(), 'sm') : initialsAv(p.name, 'sm')}
             <div><b>${esc(p.name)}</b><span>${p.email}</span></div>
           </div>
           <div class="rail-access">
@@ -744,7 +751,7 @@
           <ol class="rail-checks">
             <li><span class="n">1</span><span>Use the <b>dev location bar</b> below. Try <b>New York</b> or <b>Miami</b> — Maya’s whole profile disappears.</span></li>
             <li><span class="n">2</span><span>Tap a <b>locked post</b>, pay with the mock card and watch it reveal instantly.</span></li>
-            <li><span class="n">3</span><span>Switch <b>Viewing as</b> to Creator or Admin for the Studio &amp; operator tools.</span></li>
+            <li><span class="n">3</span><span>Switch <b>Viewing as</b> to one of the three creators (Maya, Lena or Rio) or Admin. Inside the Studio, the creator pills switch between their businesses.</span></li>
           </ol>
           <button class="btn primary small block" type="button" data-action="jump-locked">${I.lock} Jump to a locked post</button>
         </div>
@@ -786,7 +793,7 @@
     }
 
     const prompt = state.role === 'creator'
-      ? `<button type="button" class="composer-prompt" data-action="open-composer">${avatarImg(creatorById('maya'), 'sm')}<span>Share something with your subscribers…</span><b>New post</b></button>` : '';
+      ? `<button type="button" class="composer-prompt" data-action="open-composer">${avatarImg(activeCreator(), 'sm')}<span>Share something as ${esc(activeCreator().name.split(' ')[0])}…</span><b>New post</b></button>` : '';
 
     return `
       <div class="feed-layout">
@@ -859,6 +866,7 @@
     const posts = state.posts.filter((p) => p.creator === c.id && !p.removed).sort((a, b) => (b.pinned ? 1 : 0) - (a.pinned ? 1 : 0) || b.createdAt - a.createdAt);
     const totalLikes = posts.reduce((n, p) => n + p.likes, 0);
     const subscribed = !!state.subs[c.id];
+    const own = state.role === 'creator' && c.id === state.actor;
     const highlights = [{ label: 'BTS', img: 'latte' }, { label: 'Rituals', img: 'flowers' }, { label: 'Q&A', img: 'beach' }, { label: 'Faves', img: 'stretch' }];
 
     const tiles = posts.map((p) => {
@@ -903,14 +911,19 @@
               <div><b>${money(c.price)}</b><span>Per month</span></div>
             </div>
             <div class="profile-actions">
-              ${subscribed
-                ? `<button class="btn mint" type="button" data-action="manage-sub" data-creator="${c.id}">${I.check} Subscribed</button>`
-                : `<button class="btn primary" type="button" data-action="subscribe" data-creator="${c.id}">${I.lock} Subscribe · ${money(c.price)}/mo</button>`}
-              <button class="btn secondary" type="button" data-action="tip" data-creator="${c.id}">${I.coin} Send a tip</button>
-              <button class="btn ghost" type="button" data-action="share" data-creator="${c.id}" aria-label="Share profile">${I.share}</button>
-              ${subscribed
-                ? `<span class="price-hint">${I.check} Subscriber since today · every subscribers-only post is unlocked for you</span>`
-                : `<span class="price-hint">Billed monthly · cancel anytime · mock checkout, no real charge. PPV posts are unlocked on top.</span>`}
+              ${own
+                ? `<button class="btn primary" type="button" data-action="goto" data-view="studio">${I.chart} Open Creator Studio</button>
+                   <button class="btn secondary" type="button" data-action="open-composer">${I.plus} New post</button>
+                   <button class="btn ghost" type="button" data-action="share" data-creator="${c.id}" aria-label="Share profile">${I.share}</button>
+                   <span class="price-hint">${I.eye} This is your public profile — visitors see a <b>${money(c.price)}/mo</b> subscribe button here, and locked posts stay blurred.</span>`
+                : `${subscribed
+                    ? `<button class="btn mint" type="button" data-action="manage-sub" data-creator="${c.id}">${I.check} Subscribed</button>`
+                    : `<button class="btn primary" type="button" data-action="subscribe" data-creator="${c.id}">${I.lock} Subscribe · ${money(c.price)}/mo</button>`}
+                   <button class="btn secondary" type="button" data-action="tip" data-creator="${c.id}">${I.coin} Send a tip</button>
+                   <button class="btn ghost" type="button" data-action="share" data-creator="${c.id}" aria-label="Share profile">${I.share}</button>
+                   ${subscribed
+                     ? `<span class="price-hint">${I.check} Subscriber since today · every subscribers-only post is unlocked for you</span>`
+                     : `<span class="price-hint">Billed monthly · cancel anytime · mock checkout, no real charge. PPV posts are unlocked on top.</span>`}`}
             </div>
           </div>
           <div class="profile-highlights">
@@ -922,7 +935,7 @@
           </div>
           <div class="profile-grid-head">
             <b>${I.layers} Posts</b>
-            <span>${posts.length} posts · locked posts stay blurred until you subscribe or unlock</span>
+            <span>${posts.length} posts · ${own ? 'owner preview — visitors see locked posts blurred until they subscribe or unlock' : 'locked posts stay blurred until you subscribe or unlock'}</span>
           </div>
           <div class="profile-grid">${tiles || `<div class="empty" style="grid-column:1/-1">No posts yet.</div>`}</div>
         </div>
@@ -932,7 +945,7 @@
   /* ------------------------------------------------------------------------
      Shared UI pieces: gate, geo editor, code snippet
      ------------------------------------------------------------------------ */
-  function gateHtml({ icon, title, copy, btn, role }) {
+  function gateHtml({ icon, title, copy, btn, role, creatorPick = false }) {
     return `
       <div class="gate-card">
         <div class="gate-inner">
@@ -944,6 +957,7 @@
             <button class="btn primary" type="button" data-action="switch-role" data-role="${role}">${btn}</button>
             <button class="btn ghost" type="button" data-action="goto" data-view="feed">Back to feed</button>
           </div>
+          ${creatorPick ? `<div class="gate-pick"><span>Or jump straight into a creator’s Studio</span><div class="gate-pick-row">${CREATORS.map((c) => `<button class="btn secondary small" type="button" data-action="switch-role" data-role="creator" data-creator="${c.id}">${avatarImg(c, 'xs')} ${esc(c.name)}</button>`).join('')}</div></div>` : ''}
         </div>
       </div>`;
   }
@@ -1052,8 +1066,9 @@
   }
 
   function studioOverview() {
-    const c = creatorById('maya');
-    const s = creatorStats('maya');
+    const cid = state.actor;
+    const c = creatorById(cid);
+    const s = creatorStats(cid);
     const maxPart = Math.max(s.subscriptions, s.ppv, s.tips, 1);
     const bar = (cls, label, val) => `
       <div class="bd-row ${cls}">
@@ -1061,7 +1076,7 @@
         <div class="bar"><span style="width:${Math.max(3, (val / maxPart) * 100)}%"></span></div>
       </div>`;
 
-    const posts = state.posts.filter((p) => p.creator === 'maya' && !p.removed).sort((a, b) => b.createdAt - a.createdAt);
+    const posts = state.posts.filter((p) => p.creator === cid && !p.removed).sort((a, b) => b.createdAt - a.createdAt);
     const postRows = posts.map((p) => {
       const rev = state.transactions.filter((t) => t.postId === p.id).reduce((n, t) => n + t.amount, 0);
       const unlocks = state.transactions.filter((t) => t.postId === p.id).length;
@@ -1075,7 +1090,7 @@
       </tr>`;
     }).join('');
 
-    const tipperRows = topTippers('maya').map((t, i) => `
+    const tipperRows = topTippers(cid).map((t, i) => `
       <tr>
         <td style="width:28px"><span class="rank ${i === 0 ? 'one' : ''}">${i + 1}</span></td>
         <td><span class="cell-user">${initialsAv(t.user, 'xs')}<b>${esc(t.user)}</b></span></td>
@@ -1083,7 +1098,7 @@
         <td class="num strong">${money(t.total)}</td>
       </tr>`).join('') || `<tr><td colspan="4" class="muted">No tips yet.</td></tr>`;
 
-    const subCount = state.transactions.filter((t) => t.creatorId === 'maya' && t.type === 'subscription').length;
+    const subCount = state.transactions.filter((t) => t.creatorId === cid && t.type === 'subscription').length;
 
     return `
       <div class="stat-grid">
@@ -1115,7 +1130,7 @@
             <div class="table-wrap">
               <table class="data">
                 <thead><tr><th>Post</th><th>Type</th><th class="num">Views</th><th class="num">Likes</th><th class="num">Unlocks</th><th class="num">Revenue</th></tr></thead>
-                <tbody>${postRows}</tbody>
+                <tbody>${postRows || `<tr><td colspan="6" class="muted">No posts yet — hit “New post” to publish as ${esc(c.name)}.</td></tr>`}</tbody>
               </table>
             </div>
           </section>
@@ -1130,7 +1145,7 @@
             <div class="table-wrap">
               <table class="data">
                 <thead><tr><th>Member</th><th>Joined</th><th>Plan</th><th>Status</th></tr></thead>
-                <tbody>${subscriberRows('maya')}</tbody>
+                <tbody>${subscriberRows(cid)}</tbody>
               </table>
             </div>
             <p class="panel-note">${subCount > 8 ? `+ ${subCount - 8} more subscribers in the ledger. ` : ''}Subscribe as <b>Ava Chen</b> in the demo to watch this list grow.</p>
@@ -1149,14 +1164,20 @@
   }
 
   function studioGeo() {
-    const c = creatorById('maya');
+    const c = activeCreator();
     const block = blockReason(c);
     const count = c.blocks.countries.length + c.blocks.regions.length + c.blocks.cities.length;
+    const ruleRow = (label, sub, kind) => `<div class="toggle-row"><span><b>${esc(label)}</b><small>${esc(sub)}</small></span><span class="pill amber">${kind}</span></div>`;
+    const ruleRows = [
+      ...c.blocks.countries.map((cc) => ruleRow(GEO[cc] ? GEO[cc].name : cc, 'Whole country blocked', 'Country')),
+      ...c.blocks.regions.map((key) => { const [cc, region] = key.split('|'); return ruleRow(`${region}, ${GEO[cc] ? GEO[cc].name : cc}`, 'State or province blocked', 'State'); }),
+      ...c.blocks.cities.map((key) => { const [city, region, cc] = key.split('|'); return ruleRow(`${city}, ${region} (${cc})`, 'City or metro area blocked', 'City'); }),
+    ].join('');
     return `
       <div class="dash-grid">
         <section class="panel">
           <div class="panel-head">
-            <div><h3 class="panel-title">${I.globe} Geo-block list</h3><p class="panel-sub">Your profile, posts and direct links are hidden from visitors in these locations. Block by country, state/province or city.</p></div>
+            <div><h3 class="panel-title">${I.globe} ${esc(c.name)}’s geo-block list</h3><p class="panel-sub">${esc(c.name.split(' ')[0])}’s profile, posts and direct links are hidden from visitors in these locations. Block by country, state/province or city — rules apply only to @${esc(c.handle)}.</p></div>
             <span class="pill ${count ? 'amber' : 'gray'}">${count} rule${count === 1 ? '' : 's'}</span>
           </div>
           ${geoEditorHtml('creator', c.blocks)}
@@ -1165,23 +1186,25 @@
         <div class="dash-col">
           <section class="panel">
             <div class="panel-head"><div><h3 class="panel-title">${I.sliders} How enforcement works</h3><p class="panel-sub">Request-time matching, before any media URL is signed</p></div></div>
-            <p class="panel-note" style="margin-top:0">Visitors are located from edge headers set by Vercel or Cloudflare, with an IP-geolocation lookup as fallback. The most specific match wins: <b>city → state → country</b>.</p>
-            ${headersSnippet('mayachen')}
+            <p class="panel-note" style="margin-top:0">Visitors are located from edge headers set by Vercel or Cloudflare, with an IP-geolocation lookup as fallback. The most specific match wins: <b>city → state → country</b> — and every creator’s list is evaluated separately.</p>
+            ${headersSnippet(c.handle)}
             <p class="panel-note">In this demo the <b>dev location spoofer</b> at the bottom of the page replaces those headers, so you can test any city without a VPN. Blocked creators are also filtered out of Explore for affected visitors.</p>
           </section>
           <section class="panel">
-            <div class="panel-head"><div><h3 class="panel-title">${I.info} Seeded rules for @mayachen</h3></div></div>
-            <div class="toggle-row"><span><b>United States → Florida</b><small>Entire state blocked — Miami, Orlando, Tampa…</small></span><span class="pill amber">State</span></div>
-            <div class="toggle-row"><span><b>New York City, New York</b><small>City-level block — tests city matching</small></span><span class="pill amber">City</span></div>
-            <div class="toggle-row"><span><b>Platform-wide override</b><small>Any country, state or city added by operators applies on top of your rules</small></span><span class="pill violet">Global</span></div>
+            <div class="panel-head"><div><h3 class="panel-title">${I.info} Active rules for @${esc(c.handle)}</h3><p class="panel-sub">Mirrors the editor on the left — add or remove a rule and this list updates.</p></div><span class="pill ${count ? 'amber' : 'gray'}">${count}</span></div>
+            ${ruleRows || `<p class="panel-note" style="margin-top:0">No rules yet for ${esc(c.name)}. Try a preset city like <b>New York</b>, <b>Miami</b>, <b>Los Angeles</b> or <b>Berlin</b> in the dev bar below.</p>`}
+            <div class="toggle-row"><span><b>Platform-wide override</b><small>Any country, state or city added by operators applies on top of every creator’s rules</small></span><span class="pill violet">Global</span></div>
+            <p class="panel-note">Other creator accounts keep their own lists: ${CREATORS.filter((x) => x.id !== c.id).map((x) => `<b>@${esc(x.handle)}</b> ${x.blocks.regions.concat(x.blocks.cities, x.blocks.countries).length} rule${x.blocks.regions.length + x.blocks.cities.length + x.blocks.countries.length === 1 ? '' : 's'}`).join(' · ')}. Switch creator pills above to edit theirs.</p>
           </section>
         </div>
       </div>`;
   }
 
   function studioPayouts() {
-    const s = creatorStats('maya');
-    const mine = state.payouts.filter((p) => p.creatorId === 'maya');
+    const cid = state.actor;
+    const c = creatorById(cid);
+    const s = creatorStats(cid);
+    const mine = state.payouts.filter((p) => p.creatorId === cid);
     const rows = mine.map((p) => `
       <tr>
         <td class="strong">${esc(p.id)}</td>
@@ -1200,7 +1223,7 @@
       <div class="dash-grid">
         <section class="panel">
           <div class="panel-head">
-            <div><h3 class="panel-title">${I.wallet} Request a payout</h3><p class="panel-sub">Move your available balance to ACH, wire or Paxum. Requests are reviewed by platform operators.</p></div>
+            <div><h3 class="panel-title">${I.wallet} Request a payout</h3><p class="panel-sub">Move ${esc(c.name)}’s available balance to ACH, wire or Paxum. Requests are reviewed by platform operators and paid from this creator’s wallet only.</p></div>
           </div>
           <form data-form="payout-request" novalidate>
             <div class="form-stack">
@@ -1241,34 +1264,46 @@
       </div>`;
   }
 
+  function studioCreatorBar(activeId) {
+    return `
+      <div class="creator-pills" role="tablist" aria-label="Switch creator account">
+        <span class="cp-label">Creator accounts</span>
+        ${CREATORS.map((x) => `
+          <button class="creator-pill ${x.id === activeId ? 'active' : ''}" type="button" role="tab" aria-selected="${x.id === activeId}" data-action="switch-creator" data-creator="${x.id}">
+            ${avatarImg(x, 'xs')}<span>${esc(x.name)}</span><em>${money(x.price)}/mo</em>
+          </button>`).join('')}
+      </div>`;
+  }
+
   function viewStudio() {
     if (state.role !== 'creator') {
       return gateHtml({
-        icon: I.crown, role: 'creator',
+        icon: I.crown, role: 'creator', creatorPick: true,
         title: 'Creator Studio is for creators.',
-        copy: 'This dashboard is protected by role. Sign in as <b>Maya Chen</b> to open her earnings, subscribers, post analytics, geo-block rules and payout requests.',
+        copy: 'This dashboard is role-protected, and every creator runs their own business here. Pick <b>Maya</b>, <b>Lena</b> or <b>Rio</b> to open that creator’s earnings, subscribers, post analytics, geo-block rules and payout requests.',
         btn: 'Continue as Maya Chen',
       });
     }
-    const c = creatorById('maya');
-    const suspended = creatorStatus('maya') === 'suspended';
+    const c = activeCreator();
+    const suspended = creatorStatus(c.id) === 'suspended';
     const tabs = [['overview', 'Overview'], ['geo', 'Geo-blocking'], ['payouts', 'Payouts']];
-    const counts = { geo: c.blocks.countries.length + c.blocks.regions.length + c.blocks.cities.length, payouts: state.payouts.filter((p) => p.creatorId === 'maya' && p.status === 'Pending').length };
+    const counts = { geo: c.blocks.countries.length + c.blocks.regions.length + c.blocks.cities.length, payouts: state.payouts.filter((p) => p.creatorId === c.id && p.status === 'Pending').length };
     const body = state.studioTab === 'geo' ? studioGeo() : state.studioTab === 'payouts' ? studioPayouts() : studioOverview();
     return `
       <div class="dash">
         <div class="dash-head">
           <div>
-            <div class="eyebrow"><span class="dot"></span> Creator Studio</div>
-            <h1>Your <span>creator business.</span></h1>
-            <p>Earnings, subscribers, post performance, geo-blocking and payouts — everything Maya Chen needs, in one place.</p>
+            <div class="eyebrow"><span class="dot"></span> Creator Studio · ${esc(c.name)}</div>
+            <h1>${esc(c.name.split(' ')[0])}’s <span>creator business.</span></h1>
+            <p>Earnings, subscribers, post performance, geo-blocking and payouts for <b>@${esc(c.handle)}</b> — one of ${CREATORS.length} independent creator accounts sharing the VEIL platform. New posts, geo-blocks, payouts and comments here belong to ${esc(c.name.split(' ')[0])} only.</p>
           </div>
           <div class="dash-head-actions">
-            <span class="who-chip">${avatarImg(c, 'xs')} <b>Maya Chen</b> · @mayachen ${c.verified ? verifiedSvg() : ''}</span>
+            <span class="who-chip">${avatarImg(c, 'xs')} <b>${esc(c.name)}</b> · @${esc(c.handle)} ${c.verified ? verifiedSvg() : ''}</span>
             <button class="btn primary small" type="button" data-action="open-composer">${I.plus} New post</button>
           </div>
         </div>
-        ${suspended ? `<div class="region-note gold" style="margin-top:14px">${I.banCircle}<div><b>Your account is suspended by platform operators.</b> Your profile and posts are hidden from feeds and direct links. Payouts remain visible for the demo; in production they’d be held while suspended.</div></div>` : ''}
+        ${suspended ? `<div class="region-note gold" style="margin-top:14px">${I.banCircle}<div><b>${esc(c.name)}’s account is suspended by platform operators.</b> Their profile and posts are hidden from feeds and direct links. Payouts remain visible for the demo; in production they’d be held while suspended.</div></div>` : ''}
+        ${studioCreatorBar(c.id)}
         <div class="dash-tabs" role="tablist" aria-label="Creator Studio sections">
           ${tabs.map(([key, label]) => `<button class="dtab ${state.studioTab === key ? 'active' : ''}" type="button" role="tab" data-action="studio-tab" data-tab="${key}">${label}${counts[key] ? `<span class="n">${counts[key]}</span>` : ''}</button>`).join('')}
         </div>
@@ -1352,10 +1387,10 @@
           </section>
           <section class="panel">
             <div class="panel-head"><div><h3 class="panel-title">${I.info} Seed accounts</h3><p class="panel-sub">Every demo account uses password <b style="color:#fff">Admin123!</b></p></div></div>
-            <div class="toggle-row"><span><b>Admin · Operator</b><small>admin@platform.local</small></span><span class="pill violet">This panel</span></div>
-            <div class="toggle-row"><span><b>Creator · Maya Chen</b><small>maya@platform.local</small></span><span class="pill amber">Studio</span></div>
-            <div class="toggle-row"><span><b>Subscriber · Ava Chen</b><small>ava@platform.local</small></span><span class="pill green">Feed</span></div>
-            <p class="panel-note">Switch roles from the <b>“Viewing as”</b> menu in the top bar — no login screen needed in this static demo.</p>
+            <div class="toggle-row"><span><b>Operator · Veil Ops</b><small>admin@platform.local · full admin panel</small></span><span class="pill violet">Admin</span></div>
+            ${CREATORS.map((c) => `<div class="toggle-row"><span><b>Creator · ${esc(c.name)}</b><small>${EMAIL_FOR[c.id]} · ${money(c.price)}/mo · own Studio, posts &amp; geo-blocks</small></span><span class="pill amber">Studio</span></div>`).join('')}
+            <div class="toggle-row"><span><b>Subscriber · Ava Chen</b><small>ava@platform.local · follows Maya &amp; Lena, subscribed to Lena</small></span><span class="pill green">Feed</span></div>
+            <p class="panel-note">Switch roles and creators from the <b>“Viewing as”</b> menu in the top bar — or use the creator pills at the top of Creator Studio. Each creator account has its own wallet, audience and blocklist. No login screen needed in this static demo.</p>
           </section>
         </div>
       </div>`;
@@ -1766,9 +1801,10 @@
   }
 
   function composerHint(type) {
-    if (type === 'sub') return `Locked for anyone without an active subscription — they’ll see the <b>Subscribe to unlock</b> paywall with your ${money(creatorById('maya').price)}/mo plan.`;
-    if (type === 'ppv') return `Unlockable by anyone for a one-time price between <b>$5</b> and <b>$100</b> — subscribers buy it as an add-on too.`;
-    return 'Visible to everyone who can see your profile — no paywall.';
+    const c = activeCreator();
+    if (type === 'sub') return `Locked for anyone without an active subscription — they’ll see the <b>Subscribe to unlock</b> paywall with ${esc(c.name.split(' ')[0])}’s ${money(c.price)}/mo plan.`;
+    if (type === 'ppv') return `Unlockable by anyone for a one-time price between <b>$5</b> and <b>$100</b> — subscribers buy it as an add-on too. Revenue goes to ${esc(c.name)}’s wallet.`;
+    return `Visible to everyone who can see ${esc(c.name)}’s profile — no paywall.`;
   }
 
   function composerModalHtml() {
@@ -1814,8 +1850,9 @@
         <p class="hint">${composerHint(d.type)}</p>
         <p class="inline-msg err" id="comp-msg" role="alert" style="display:none;margin-top:0"></p>
       </div>`;
+    const author = activeCreator();
     return modalShell({
-      icon: I.plus, iconCls: 'gold', title: 'New post', kicker: 'Publishing as Maya Chen · @mayachen', body, cls: 'wide',
+      icon: I.plus, iconCls: 'gold', title: 'New post', kicker: `Publishing as ${esc(author.name)} · @${esc(author.handle)}`, body, cls: 'wide',
       foot: `<button class="btn secondary" type="button" data-action="close-modal">Cancel</button><button class="btn primary" style="flex:1" type="button" data-action="comp-publish">${I.plus} ${publishLabel}</button>`,
     });
   }
@@ -1875,8 +1912,8 @@
   }
 
   function openComposer() {
-    if (state.role !== 'creator') { toast('Publishing is enabled in the Creator demo — switch “Viewing as” to Maya Chen.', 'gold'); return; }
-    composerDraft = { caption: '', sel: ['beach'], type: 'free', price: '14' };
+    if (state.role !== 'creator') { toast('Publishing is enabled for creator accounts — pick Creator · Maya, Lena or Rio in “Viewing as” first.', 'gold'); return; }
+    composerDraft = { caption: '', sel: [], type: 'free', price: '14' };
     modal = { type: 'composer' };
     renderModal();
   }
@@ -1949,7 +1986,8 @@
       t.setAttribute('aria-current', active ? 'page' : 'false');
     });
     const rs = $('#role-select');
-    if (rs && rs.value !== state.role) rs.value = state.role;
+    const roleValue = state.role === 'creator' ? 'creator:' + state.actor : state.role;
+    if (rs && rs.value !== roleValue) rs.value = roleValue;
   }
 
   function fillDevCountry() {
@@ -2047,7 +2085,7 @@
   }
 
   function addBlock(scope, kind) {
-    const target = scope === 'global' ? state.globalBlocks : creatorById('maya').blocks;
+    const target = scope === 'global' ? state.globalBlocks : activeCreator().blocks;
     let key = '', label = '';
     if (kind === 'countries') {
       const sel = document.querySelector(`[data-geo="country"][data-scope="${scope}"]`);
@@ -2071,11 +2109,12 @@
     if (target[kind].includes(key)) { toast('That rule is already on the list.', 'gold'); return; }
     target[kind].push(key);
     render();
-    toast(`${label} added to the ${scope === 'global' ? 'global' : 'creator'} ${kind === 'countries' ? 'country' : kind === 'regions' ? 'state/province' : 'city'} blocklist.`, 'gold');
+    const ownerTag = scope === 'global' ? 'global' : '@' + activeCreator().handle + '’s';
+    toast(`${label} added to ${ownerTag} ${kind === 'countries' ? 'country' : kind === 'regions' ? 'state/province' : 'city'} blocklist.`, 'gold');
   }
 
   function removeBlock(scope, kind, value) {
-    const target = scope === 'global' ? state.globalBlocks : creatorById('maya').blocks;
+    const target = scope === 'global' ? state.globalBlocks : activeCreator().blocks;
     target[kind] = target[kind].filter((k) => k !== value);
     render();
     toast('Geo-block rule removed. Access re-evaluated for your current location.', 'violet');
@@ -2127,13 +2166,26 @@
         setDevSelects();
         render();
         window.scrollTo({ top: 0 });
-        toast('Demo reset — back to London, Ava the subscriber, nothing unlocked but Lena’s posts.', 'violet');
+        toast('Demo reset — Subscriber · Ava in London, with Maya, Lena and Rio back to their seed accounts, posts, geo-blocks and payouts.', 'violet');
         break;
       }
       case 'switch-role': {
         state.role = el.dataset.role;
+        if (el.dataset.creator && creatorById(el.dataset.creator)) state.actor = el.dataset.creator;
+        if (state.role === 'creator' && !creatorById(state.actor)) state.actor = 'maya';
         render();
-        toast(`Now browsing as ${persona().name} · ${ROLES[state.role].roleName}.`, 'violet');
+        const who = persona();
+        toast(`Now browsing as ${who.name} · ${who.roleName}. ${state.role === 'sub' ? 'Ava’s subscriptions and unlocks are active.' : state.role === 'creator' ? `${who.name}’s Studio, posts, geo-block list and wallet are active.` : 'Operator tools are unlocked.'}`, 'violet');
+        break;
+      }
+      case 'switch-creator': {
+        const id = el.dataset.creator;
+        if (!creatorById(id)) break;
+        state.actor = id;
+        state.role = 'creator';
+        render();
+        const who = persona();
+        toast(`Creator switched → ${who.name} · @${who.handle}. Studio, composer, geo-blocks and payouts now belong to ${who.name.split(' ')[0]}.`, 'violet');
         break;
       }
 
@@ -2447,12 +2499,14 @@
       if (el) { el.textContent = msgs.join(' '); el.style.display = 'block'; }
       return;
     }
+    const actor = activeCreator();
     const post = {
-      id: uid('p'), creator: 'maya', type: d.type, price, isNew: true, pinned: false, removed: false,
+      id: uid('p'), creator: actor.id, type: d.type, price, isNew: true, pinned: false, removed: false,
       media: d.sel.map((key) => { const m = MEDIA_LIBRARY.find((x) => x.key === key); return m.kind === 'video' ? { src: m.src, kind: 'video', dur: m.dur } : { src: m.src, kind: 'image' }; }),
       caption, likes: 0, liked: false, comments: [], tips: [], views: 0, createdAt: Date.now(),
     };
     state.posts.push(post);
+    state.follows[actor.id] = true; // make sure the author's new post shows in the demo Following feed
     state.expandedComments[post.id] = true;
     state.feedTab = 'following';
     state.studioTab = 'overview';
@@ -2461,8 +2515,8 @@
     renderModal();
     render();
     window.scrollTo({ top: 0, behavior: 'smooth' });
-    const label = d.type === 'sub' ? `Subscribers-only (${money(creatorById('maya').price)}/mo)` : d.type === 'ppv' ? `PPV · ${money(price)}` : 'Free';
-    toast(`Published as ${label}. It’s live at the top of Following — switch to Subscriber to see its paywall.`, 'green');
+    const label = d.type === 'sub' ? `Subscribers-only (${money(actor.price)}/mo)` : d.type === 'ppv' ? `PPV · ${money(price)}` : 'Free';
+    toast(`Published as ${actor.name} · ${label}. It’s live at the top of Following — switch to Subscriber to see its paywall, or open ${actor.name.split(' ')[0]}’s profile to see it on the grid.`, 'green');
   }
 
   /* ------------------------------------------------------------------------
@@ -2503,16 +2557,18 @@
       const details = form.querySelector('[name="details"]').value.trim();
       const amountRaw = form.querySelector('[name="amount"]').value;
       const amount = round2(Number(amountRaw));
-      const s = creatorStats('maya');
+      const cid = state.actor;
+      const c = creatorById(cid);
+      const s = creatorStats(cid);
       const fail = (text) => setInlineMsg('payout-msg', text, 'err');
       if (!isFinite(amount) || amount < 20) { fail('Minimum payout is $20.00.'); return; }
-      if (amount > s.available + 0.004) { fail(`That’s more than your available balance (${money(s.available)}). Lower the amount or wait for pending requests to clear.`); return; }
+      if (amount > s.available + 0.004) { fail(`That’s more than ${c.name}’s available balance (${money(s.available)}). Lower the amount or wait for pending requests to clear.`); return; }
       if (details.length < 4) { fail('Add payout details — a bank account ending, or your Paxum email.'); return; }
       const masked = details.includes('@') ? details : '•••• ' + details.replace(/\s+/g, '').slice(-4);
       const n = Math.max(...state.payouts.map((p) => Number(String(p.id).replace(/\D/g, '')) || 1042)) + 1;
-      state.payouts.unshift({ id: 'PO-' + n, creatorId: 'maya', amount, method, details: masked, status: 'Pending', date: new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) });
+      state.payouts.unshift({ id: 'PO-' + n, creatorId: cid, amount, method, details: masked, status: 'Pending', date: new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) });
       render();
-      toast(`Payout request PO-${n} for ${money(amount)} submitted via ${METHOD_LABEL[method]}. Approve it in Admin → Financials & payouts.`, 'gold');
+      toast(`Payout request PO-${n} for ${money(amount)} submitted from ${c.name}’s wallet via ${METHOD_LABEL[method]}. Approve it in Admin → Financials & payouts.`, 'gold');
       return;
     }
   });
@@ -2521,9 +2577,18 @@
     const t = e.target;
 
     if (t.id === 'role-select') {
-      state.role = t.value;
+      const v = t.value;
+      if (v.indexOf('creator:') === 0) {
+        state.role = 'creator';
+        const id = v.split(':')[1];
+        state.actor = creatorById(id) ? id : 'maya';
+      } else {
+        state.role = v;
+        if (state.role === 'creator' && !creatorById(state.actor)) state.actor = 'maya';
+      }
       render();
-      toast(`Now browsing as ${persona().name} · ${ROLES[state.role].roleName}. ${state.role === 'sub' ? 'Ava’s subscriptions and unlocks are active.' : state.role === 'creator' ? 'Maya’s Studio is unlocked.' : 'Operator tools are unlocked.'}`, 'violet');
+      const who = persona();
+      toast(`Now browsing as ${who.name} · ${who.roleName}. ${state.role === 'sub' ? 'Ava’s subscriptions and unlocks are active.' : state.role === 'creator' ? `${who.name}’s Studio, posts, geo-block list and wallet are active.` : 'Operator tools are unlocked.'}`, 'violet');
       return;
     }
 
@@ -2614,7 +2679,15 @@
      ------------------------------------------------------------------------ */
   function init() {
     const rs = $('#role-select');
-    if (rs) rs.innerHTML = Object.entries(ROLES).map(([k, v]) => `<option value="${k}">${esc(v.label)}</option>`).join('');
+    if (rs) {
+      rs.innerHTML = `
+        <option value="sub">Subscriber · Ava</option>
+        <optgroup label="Creator accounts">
+          ${CREATORS.map((c) => `<option value="creator:${c.id}">Creator · ${esc(c.name)}</option>`).join('')}
+        </optgroup>
+        <option value="admin">Admin · Operator</option>`;
+      rs.value = 'sub';
+    }
     fillDevCountry();
     state = freshState();
     devDraft = { ...state.location };
