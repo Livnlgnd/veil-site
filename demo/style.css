@@ -282,6 +282,8 @@ input, select, textarea { font-family: inherit; }
   text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
 .story.you .story-name { color: var(--gold); font-weight: 750; }
+/* Story rail now holds only the member's own story */
+.stories-solo { padding-bottom: 12px; }
 .story-add-ico { width: 24px; height: 24px; color: #d9c9e8; }
 
 /* Feed tabs */

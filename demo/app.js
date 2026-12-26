@@ -705,27 +705,14 @@
      Feed view
      ------------------------------------------------------------------------ */
   function storiesHtml() {
-    const highlights = [
-      { label: 'BTS', img: 'latte' }, { label: 'Q&A', img: 'flowers' }, { label: 'Travel', img: 'cinque' },
-      { label: 'After hrs', img: 'neon' }, { label: 'Live', img: 'dj', live: true },
-    ];
-    const creators = CREATORS.filter((c) => creatorStatus(c.id) === 'active' && !blockReason(c));
+    // The story rail is reserved for the member's own story only —
+    // other creators' stories and the highlight tiles are intentionally removed.
     return `
-      <div class="stories" aria-label="Stories and highlights">
+      <div class="stories stories-solo" aria-label="Your story">
         <button class="story you" type="button" data-action="story-add">
           <span class="story-ring add"><span class="story-inner">${I.plus}</span></span>
           <span class="story-name">Your story</span>
         </button>
-        ${creators.map((c, i) => `
-          <button class="story" type="button" data-action="open-profile" data-creator="${c.id}">
-            <span class="story-ring ${i === 0 ? '' : 'seen'}"><span class="story-inner"><img src="${c.avatar}" alt=""></span>${i === 0 ? '<span class="story-live">New</span>' : ''}</span>
-            <span class="story-name">${esc(c.name.split(' ')[0])}</span>
-          </button>`).join('')}
-        ${highlights.map((h) => `
-          <button class="story highlight" type="button" data-action="highlight" data-label="${esc(h.label)}">
-            <span class="story-ring seen"><span class="story-inner"><img src="${feedImg(h.img)}" alt="" style="filter:saturate(1.1) brightness(.9)"></span>${h.live ? '<span class="story-live">Live</span>' : ''}</span>
-            <span class="story-name">${esc(h.label)}</span>
-          </button>`).join('')}
       </div>`;
   }
 
@@ -2283,7 +2270,7 @@
         }
         break;
       }
-      case 'story-add': toast('Story uploads aren’t part of this static demo — but the composer (as Maya) is.', 'gold'); break;
+      case 'story-add': toast('Story uploads aren’t part of this static demo — use the composer for a full post instead.', 'gold'); break;
       case 'highlight': toast(`Highlight “${el.dataset.label}” — 6 stories, 4 photos, 1 video (simulated).`, 'violet'); break;
 
       /* ---------- purchases ---------- */

@@ -42,12 +42,16 @@ Open the demo and use **Viewing as** in the top bar. It now lists the subscriber
 
 All demo accounts use the password `Admin123!` (no login screen in the static demo — role and creator switch instantly).
 
+### Stories
+
+The feed’s story rail intentionally shows only the member’s own **Your story** ring. Other creators’ stories and the highlight tiles were removed from the demo; the highlight rings on a creator’s profile are a separate feature and remain.
+
 ### It is a multi-creator platform, not a single creator page
 
 - **Three independent creator businesses.** Maya, Lena and Rio each have their own handle, bio, monthly price, posts, subscriber list, wallet, payout history and geo-block rules. Numbers in one Studio never leak into another — the seeded demo ledger gives each creator her own subscriptions, PPV unlocks, tips and payouts.
 - **Switch creators in two places.** Use the **Viewing as** dropdown in the top bar (Creator · Maya / Lena / Rio), or the **creator pills** at the top of Creator Studio. A role-protected gate in the Studio lets you jump straight into any creator’s dashboard.
 - **Everything follows the active creator.** The composer publishes as that creator (“Publishing as Lena Ortiz · @lenaortiz”), the Geo-blocking tab edits only that creator’s list, the Payouts tab requests from only that creator’s available balance, and comments/owner previews/pin-delete controls belong to whoever owns the post.
-- **Subscribers see one shared feed.** All creators’ posts appear together in Explore, with the three creator profiles, verified badges, stories row and creator rail. Following only shows creators you follow.
+- **Subscribers see one shared feed.** All creators’ posts appear together in Explore, with the three creator profiles, verified badges, the member’s own story ring and the creator rail. Following only shows creators you follow.
 - **One operator sees everyone.** Admin → Overview shows revenue by creator (Maya, Lena and Rio side by side), the creator roster covers all three plus KYC applicants, and payouts/transactions/moderation are platform-wide.
 
 ### Things to try
